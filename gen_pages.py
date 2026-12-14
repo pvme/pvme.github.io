@@ -8,6 +8,7 @@ from site_builder.structure_settings import StructureSettings
 from site_builder.file_collector import FileCollector
 from site_builder.page_generator import PageGenerator
 from site_builder.name_conversion import NameConverter
+from site_builder.formatter.attachment_embed import PRESET_IMAGE_CACHE
 
 
 logging.basicConfig()
@@ -19,6 +20,7 @@ if __name__ == '__main__':
     if (previous_build_dir := Path('docs/pvme-guides')).exists():
         shutil.rmtree(previous_build_dir)
 
+PRESET_IMAGE_CACHE.clear()
 settings = StructureSettings.from_yaml('structure_settings.yml')
 
 # uncomment for live-build
